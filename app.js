@@ -1,5 +1,6 @@
 // @ts-check
 const IS_DEV = window.location.hostname === "localhost";
+// const IS_DEV = false;
 
 const BASE_PATH = IS_DEV ? "http://localhost:3000" : "https://my-api.nntu.ru";
 const SCHEDULE_PATH = "/lesson-schedule/public/group-schedule";
@@ -182,7 +183,7 @@ function get_schedule_raw(group) {
 
 /**
  * @typedef Groups_Response
- * @type {{items: string[]}}
+ * @type {{items: {name: string}[]}}
 */
 
 
@@ -195,7 +196,7 @@ function get_groups_raw() {
 
 
 /**
- * @param {string[]} groups
+ * @param {{name: string}[]} groups
  * @param {(count: number) => void} onload called when a group is downloaded
  */
 async function get_all_groups_schedule_raw(groups, onload) {
@@ -206,12 +207,12 @@ async function get_all_groups_schedule_raw(groups, onload) {
 
     const errored = [];
     for (const group of groups) {
-        const result = await get_schedule_raw(group);
+        const result = await get_schedule_raw(group.name);
         if (!result.ok) {
             errored.push({ group, error: result.err });
             continue
         }
-        all_schedules.push({ group, schedule_response: result.data })
+        all_schedules.push({ group: group.name, schedule_response: result.data })
         loaded++;
         onload(loaded);
     }
