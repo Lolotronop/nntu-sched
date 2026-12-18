@@ -37,7 +37,7 @@
           default = pkgs.mkShell {
             packages = [
               pkgs.live-server
-              pkgs.typescript-go
+              pkgs.typescript
               pkgs.vscode-langservers-extracted
             ];
             shellHook = ''
