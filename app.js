@@ -182,7 +182,7 @@ function get_schedule_raw(group) {
 
 /**
  * @typedef Groups_Response
- * @type {string[]}
+ * @type {{items: string[]}}
 */
 
 
@@ -1533,8 +1533,8 @@ function Updater(app_state, onupdate) {
             return;
         }
 
-        const all_schedules_result = await get_all_groups_schedule_raw(groups.data, (count) => {
-            const percent = Math.round(count / groups.data.length * 100);
+        const all_schedules_result = await get_all_groups_schedule_raw(groups.data.items, (count) => {
+            const percent = Math.round(count / groups.data.items.length * 100);
             self.progress_el.style.width = `${percent}%`;
         });
 
